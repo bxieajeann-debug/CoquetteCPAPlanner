@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff69b4">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<title>🎀 Coquette CPA Planner</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("service-worker.js")
+    .then(() => console.log("Service Worker Registered"));
+}
+</script>
+
+<!-- LOADING SCREEN -->
+
+<div id="loadingScreen">
+
+    <div class="loader">
+
+        <h1>🎀</h1>
+
+        <h2>Coquette CPA Planner</h2>
+
+        <p>Loading...</p>
+
+    </div>
+
+</div>
+
+<!-- APP -->
+
+<div id="app">
+
+<!-- HEADER -->
+
+<header>
+
+<div>
+
+<h1>🎀 Coquette CPA Planner</h1>
+
+<p>Future CPA • NU Baliwag</p>
+
+</div>
+
+<div id="profileCircle">
+
+💕
+
+</div>
+
+</header>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottomNav">
+
+<button class="navBtn active"
+
+onclick="showPage('home')">
+
+🏠
+
+<p>Home</p>
+
+</button>
+
+<button class="navBtn"
+
+onclick="showPage('tasks')">
+
+📝
+
+<p>Tasks</p>
+
+</button>
+
+<button class="navBtn"
+
+onclick="showPage('subjects')">
+
+📚
+
+<p>Subjects</p>
+
+</button>
+
+<button class="navBtn"
+
+onclick="showPage('grades')">
+
+📊
+
+<p>Grades</p>
+
+</button>
+
+<button class="navBtn"
+
+onclick="showPage('settings')">
+
+⚙️
+
+<p>Settings</p>
+
+</button>
+
+</nav>
+
+<!-- ====================== -->
+
+<!-- HOME PAGE -->
+
+<!-- ====================== -->
+
+<section
+
+id="home"
+
+class="page activePage">
+
+<div class="card">
+
+<h2>
+
+Good Morning,
+
+Future CPA 🌸
+
+</h2>
+
+<p id="todayDate"></p>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+📅 Today's Classes
+
+</h2>
+
+<div id="todayClasses">
+
+Loading...
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+⏰ Upcoming Deadline
+
+</h2>
+
+<div id="nextDeadline">
+
+No deadlines yet 🎀
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+📈 Semester Progress
+
+</h2>
+
+<div class="progress">
+
+<div
+
+id="progressFill">
+
+</div>
+
+</div>
+
+<p>
+
+Week
+
+<span id="weekNumber">
+
+1
+
+</span>
+
+of 18
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+💌 Quote of the Day
+
+</h2>
+
+<p id="quote">
+
+Study now.
+
+Shine later.
+
+Future CPA. 🎀
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ====================== -->
+
+<!-- TASK PAGE -->
+
+<!-- ====================== -->
+
+<section
+
+id="tasks"
+
+class="page">
+
+<div class="pageHeader">
+
+<h2>
+
+📝 Tasks
+
+</h2>
+
+<button
+
+id="openTaskPopup">
+
+＋
+
+</button>
+
+</div>
+
+<div class="filterBar">
+
+<select id="filterCategory">
+
+<option>
+
+All
+
+</option>
+
+<option>
+
+Assignment
+
+</option>
+
+<option>
+
+Quiz
+
+</option>
+
+<option>
+
+Written Work
+
+</option>
+
+<option>
+
+Project
+
+</option>
+
+<option>
+
+Exam
+
+</option>
+
+</select>
+
+<input
+
+type="search"
+
+id="searchTask"
+
+placeholder="Search...">
+
+</div>
+
+<ul id="taskList">
+
+<li class="empty">
+
+No Tasks Yet 🎀
+
+</li>
+
+</ul>
+
+</section>
+<!-- ====================== -->
+<!-- SUBJECTS PAGE -->
+<!-- ====================== -->
+
+<section
+id="subjects"
+class="page">
+
+<h2>📚 My Subjects</h2>
+
+<div class="subjectCard">
+
+<h3>📘 Integrated Accounting Fundamentals (with SAP)</h3>
+
+<p>📅 Tuesday & Friday</p>
+
+<p>🕖 7:00 AM - 1:00 PM</p>
+
+</div>
+
+<div class="subjectCard">
+
+<h3>📈 Economic Development</h3>
+
+<p>📅 Tuesday & Friday</p>
+
+<p>🕖 7:00 AM - 9:00 AM</p>
+
+</div>
+
+<div class="subjectCard">
+
+<h3>💻 IT Application Tools in Business</h3>
+
+<p>📅 Monday & Thursday</p>
+
+<p>🕐 1:00 PM - 3:00 PM</p>
+
+</div>
+
+<div class="subjectCard">
+
+<h3>🌍 The Contemporary World</h3>
+
+<p>📅 Monday & Thursday</p>
+
+<p>🕘 9:00 AM - 11:00 AM</p>
+
+</div>
+
+<div class="subjectCard">
+
+<h3>💡 The Entrepreneurial Mind</h3>
+
+<p>📅 Monday & Thursday</p>
+
+<p>🕖 7:00 AM - 9:00 AM</p>
+
+</div>
+
+</section>
+
+<!-- ====================== -->
+<!-- GRADES PAGE -->
+<!-- ====================== -->
+
+<section
+id="grades"
+class="page">
+
+<h2>📊 Grade Tracker</h2>
+
+<div id="gradeContainer">
+
+</div>
+
+<div class="card">
+
+<h2>🎓 Semester Summary</h2>
+
+<p>
+Overall Average:
+<span id="overallAverage">
+0.00
+</span>
+</p>
+
+<p>
+Highest Subject:
+<span id="highestSubject">
+--
+</span>
+</p>
+
+<p>
+Lowest Subject:
+<span id="lowestSubject">
+--
+</span>
+</p>
+
+</div>
+
+</section>
+
+<!-- ====================== -->
+<!-- SETTINGS PAGE -->
+<!-- ====================== -->
+
+<section
+id="settings"
+class="page">
+
+<div class="card">
+
+<h2>⚙️ Settings</h2>
+
+<label>
+
+🌙 Dark Mode
+
+</label>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="darkMode">
+
+<span class="slider"></span>
+
+</label>
+
+<hr>
+
+<input
+type="text"
+id="studentName"
+placeholder="Enter your name">
+
+<button
+id="saveName">
+
+Save Name 💕
+
+</button>
+
+<hr>
+
+<button
+id="exportData">
+
+📤 Export Data
+
+</button>
+
+<button
+id="importData">
+
+📥 Import Data
+
+</button>
+
+<button
+id="resetPlanner">
+
+🗑 Reset Planner
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ====================== -->
+<!-- TASK POPUP -->
+<!-- ====================== -->
+
+<div
+id="taskPopup"
+class="popup">
+
+<div class="popupContent">
+
+<h2>🎀 Add New Task</h2>
+
+<input
+type="text"
+id="taskTitle"
+placeholder="Task Title">
+
+<select id="taskSubject">
+
+<option>Integrated Accounting Fundamentals</option>
+
+<option>Economic Development</option>
+
+<option>IT Application Tools</option>
+
+<option>The Contemporary World</option>
+
+<option>The Entrepreneurial Mind</option>
+
+</select>
+
+<select id="taskCategory">
+
+<option>Assignment</option>
+
+<option>Quiz</option>
+
+<option>Written Work</option>
+
+<option>Project</option>
+
+<option>Exam</option>
+
+</select>
+
+<input
+type="date"
+id="taskDate">
+
+<select id="taskPriority">
+
+<option>🩷 Low</option>
+
+<option>💖 Medium</option>
+
+<option>❤️ High</option>
+
+</select>
+
+<div class="popupButtons">
+
+<button
+id="saveTask">
+
+Save 🎀
+
+</button>
+
+<button
+id="closePopup">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== -->
+<!-- NOTES PAGE -->
+<!-- ====================== -->
+
+<section
+id="notes"
+class="page">
+
+<div class="pageHeader">
+
+<h2>💌 Notes</h2>
+
+<button id="addNoteButton">＋</button>
+
+</div>
+
+<div id="notesContainer">
+
+<p class="empty">
+
+No notes yet 🎀
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ====================== -->
+<!-- NOTE POPUP -->
+<!-- ====================== -->
+
+<div
+id="notePopup"
+class="popup">
+
+<div class="popupContent">
+
+<h2>💌 New Note</h2>
+
+<input
+type="text"
+id="noteTitle"
+placeholder="Title">
+
+<textarea
+id="noteContent"
+placeholder="Write something..."
+rows="6"></textarea>
+
+<div class="popupButtons">
+
+<button id="saveNote">
+
+Save 💕
+
+</button>
+
+<button id="closeNotePopup">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== -->
+<!-- FLOATING ACTION BUTTON -->
+<!-- ====================== -->
+
+<button
+id="fab">
+
+＋
+
+</button>
+
+<!-- ====================== -->
+<!-- SNACKBAR -->
+<!-- ====================== -->
+
+<div id="snackbar">
+
+Saved Successfully 💕
+
+</div>
+
+<!-- ====================== -->
+<!-- FOOTER -->
+<!-- ====================== -->
+
+<footer>
+
+<p>
+
+Made with 🎀 for a Future CPA
+
+</p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
